@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>RESET2027 | Become your next level</title>
+<style>
+:root{--bg:#090909;--panel:#121212;--panel2:#181818;--gold:#d8b66a;--gold2:#f0d99b;--muted:#999;--line:#292929;--white:#f5f2eb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#292216 0,transparent 42%),var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1080px;margin:auto;padding:24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0 28px;border-bottom:1px solid var(--line)}
+.logo{font-size:20px;letter-spacing:4px;font-weight:800}.logo span{color:var(--gold)}.navtag{font-size:11px;letter-spacing:2px;color:var(--gold);border:1px solid #554629;padding:8px 12px;border-radius:30px}
+.hero{padding:60px 0 36px;max-width:760px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:700}.hero h1{font-size:clamp(42px,8vw,76px);line-height:.98;letter-spacing:-3px;margin:17px 0}.hero h1 em{font-style:normal;color:var(--gold)}.hero p{color:#aaa;line-height:1.7;max-width:520px;font-size:16px}
+.btn{background:var(--gold);color:#111;border:0;border-radius:8px;padding:13px 18px;font-weight:800}.btn:hover{background:var(--gold2)}.btn.secondary{background:transparent;color:var(--gold);border:1px solid #665331}.btn.small{padding:9px 12px;font-size:12px}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin:26px 0}.card{background:linear-gradient(145deg,#171717,#101010);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 12px 40px #0005}.card h2{font-size:18px;margin:0 0 8px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}
+.progressrow{display:flex;justify-content:space-between;align-items:end;margin:20px 0 10px}.big{font-size:38px;font-weight:800;color:var(--gold)}.bar{height:8px;background:#292929;border-radius:20px;overflow:hidden}.bar>div{height:100%;width:0;background:linear-gradient(90deg,#9f7b39,var(--gold2));transition:width .25s}
+.daygrid{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:18px}.day{aspect-ratio:1;border:1px solid #343434;border-radius:7px;background:#101010;color:#777;font-size:11px}.day.done{background:#47391e;border-color:var(--gold);color:#ffe8ad}.day.today{outline:1px solid var(--gold);color:var(--white)}
+.habit-list{display:grid;gap:9px;margin:16px 0}.habit{display:flex;align-items:center;gap:10px;padding:12px;background:#0d0d0d;border:1px solid var(--line);border-radius:9px}.habit input{accent-color:var(--gold);width:17px;height:17px}.habit label{flex:1;font-size:14px}.habit.done label{text-decoration:line-through;color:#777}.remove{background:none;border:0;color:#777;font-size:18px}.addrow{display:flex;gap:8px}.addrow input{flex:1;min-width:0;background:#0b0b0b;color:white;border:1px solid var(--line);border-radius:8px;padding:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.stat{padding:14px;background:#0c0c0c;border:1px solid var(--line);border-radius:10px}.stat strong{display:block;color:var(--gold);font-size:24px;margin-top:5px}
+.premium{border-color:#5a4827;background:linear-gradient(145deg,#211b10,#121212)}.price{font-size:32px;font-weight:800;color:var(--gold);margin:14px 0 2px}.price small{font-size:13px;color:#aaa;font-weight:400}.features{padding:0;list-style:none;color:#ccc;line-height:2;font-size:14px}.features li:before{content:"✦";color:var(--gold);margin-right:9px}
+footer{border-top:1px solid var(--line);margin-top:42px;padding:22px 0;color:#777;font-size:11px;line-height:1.7}
+.notice{color:#d8c28e;background:#211c11;border:1px solid #4d4027;padding:12px;border-radius:8px;font-size:12px;line-height:1.5;margin-top:14px}
+@media(max-width:720px){.wrap{padding:17px}.grid{grid-template-columns:1fr}.hero{padding:44px 0 20px}.daygrid{gap:4px}.day{font-size:10px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">RESET<span>2027</span></div><div class="navtag">YOUR RESET STARTS NOW</div></nav>
+<section class="hero">
+<div class="eyebrow">A NEW YEAR. A NEW STANDARD.</div>
+<h1>BUILD BETTER.<br><em>BE BETTER.</em></h1>
+<p>Geen grote beloftes. Kleine acties, elke dag opnieuw. Kies je gewoontes, houd je voortgang bij en maak van de komende 30 dagen een nieuwe start.</p>
+<button class="btn" onclick="document.getElementById('challenge').scrollIntoView({behavior:'smooth'})">Start mijn challenge ↘</button>
+</section>
+<div class="grid">
+<section class="card" id="challenge">
+<div class="eyebrow">30-DAY CHALLENGE</div><h2>Jouw voortgang</h2><p class="muted tiny">Elke dag telt. Vink je gewoontes af en bouw momentum op.</p>
+<div class="progressrow"><div><div class="tiny">DAGEN VOLTOOID</div><div class="big" id="dayCount">0 / 30</div></div><div class="tiny" id="percent">0%</div></div>
+<div class="bar"><div id="progressBar"></div></div>
+<div class="daygrid" id="days"></div>
+<div class="stats"><div class="stat"><span class="tiny">HUIDIGE REEKS</span><strong id="streak">0 dagen</strong></div><div class="stat"><span class="tiny">AFGEVINKT VANDAAG</span><strong id="todayCount">0 / 3</strong></div></div>
+</section>
+<section class="card">
+<div class="eyebrow">DAILY SYSTEM</div><h2>Mijn gewoontes</h2><p class="muted tiny">Kies maximaal 3 gewoontes voor je gratis challenge.</p>
+<div class="habit-list" id="habits"></div>
+<div class="addrow"><input id="newHabit" maxlength="32" placeholder="Nieuwe gewoonte..."><button class="btn small" onclick="addHabit()">+ Voeg toe</button></div>
+<div class="notice">Tip: begin klein. Een gewoonte die je volhoudt is sterker dan tien doelen die je na drie dagen vergeet.</div>
+</section>
+</div>
+<section class="card premium">
+<div class="eyebrow">LEVEL UP</div><h2>RESET2027 Premium</h2>
+<p class="muted">Meer inzicht. Meer mogelijkheden. Jouw routine, zonder grenzen.</p>
+<div class="price">€0,99 <small>/ maand voor de eerste 3 maanden</small></div>
+<div class="tiny">Daarna €3,99 per maand. Opzegbaar volgens de abonnementsvoorwaarden.</div>
+<ul class="features"><li>Onbeperkt gewoontes toevoegen</li><li>Uitgebreide voortgang en statistieken</li><li>Extra challenges en doelen</li><li>Premium thema's</li></ul>
+<button class="btn secondary" onclick="alert('Premium is nog niet beschikbaar. Dit is een voorbeeld van de toekomstige abonnementsoptie.')">Binnenkort beschikbaar</button>
+<div class="notice">Dit is een demo. Er worden geen betalingen verwerkt en er wordt geen abonnement gestart.</div>
+</section>
+<footer>© 2027 RESET2027 · Kleine stappen. Grote verandering.<br>Demo-versie: je voortgang wordt alleen lokaal in deze browser opgeslagen. Er is nog geen account of online synchronisatie.</footer>
+</div>
+<script>
+const defaults=["Op tijd opstaan","30 minuten bewegen","Lezen of leren"];
+let state;
+try{state=JSON.parse(localStorage.getItem("reset2027-state"))||null}catch(e){state=null}
+if(!state) state={habits:defaults.map((name,i)=>({id:i+1,name})),checks:{},start:new Date().toISOString().slice(0,10)};
+function save(){localStorage.setItem("reset2027-state",JSON.stringify(state));render()}
+function key(){return new Date().toISOString().slice(0,10)}
+function getToday(){return state.checks[key()]||[]}
+function toggle(id){let a=getToday();a=a.includes(id)?a.filter(x=>x!==id):[...a,id];state.checks[key()]=a;save()}
+function addHabit(){const input=document.getElementById("newHabit"),name=input.value.trim();if(!name)return;if(state.habits.length>=3){alert("In de gratis demo kun je maximaal 3 gewoontes toevoegen.");return}state.habits.push({id:Date.now(),name});input.value="";save()}
+function removeHabit(id){state.habits=state.habits.filter(h=>h.id!==id);Object.keys(state.checks).forEach(k=>state.checks[k]=(state.checks[k]||[]).filter(x=>x!==id));save()}
+function dayIndex(){const start=new Date(state.start+"T00:00:00"),now=new Date();now.setHours(0,0,0,0);return Math.max(1,Math.min(30,Math.floor((now-start)/86400000)+1))}
+function completedDays(){return Object.keys(state.checks).filter(k=>(state.checks[k]||[]).length>0).length}
+function render(){
+ const today=getToday(),habits=document.getElementById("habits");
+ habits.innerHTML="";
+ state.habits.forEach(h=>{const done=today.includes(h.id),div=document.createElement("div");div.className="habit"+(done?" done":"");div.innerHTML=`<input type="checkbox" id="h${h.id}" ${done?"checked":""}><label for="h${h.id}"></label><button class="remove" aria-label="Verwijder gewoonte">×</button>`;div.querySelector("label").textContent=h.name;div.querySelector("input").addEventListener("change",()=>toggle(h.id));div.querySelector("button").addEventListener("click",()=>removeHabit(h.id));habits.appendChild(div)});
+ const done=completedDays(),pct=Math.round(done/30*100);document.getElementById("dayCount").textContent=done+" / 30";document.getElementById("percent").textContent=pct+"%";document.getElementById("progressBar").style.width=pct+"%";document.getElementById("todayCount").textContent=today.length+" / "+state.habits.length;
+ let streak=0,d=new Date();while(true){const k=d.toISOString().slice(0,10);if((state.checks[k]||[]).length>0){streak++;d.setDate(d.getDate()-1)}else break}document.getElementById("streak").textContent=streak+" dagen";
+ const days=document.getElementById("days");days.innerHTML="";for(let i=1;i<=30;i++){const b=document.createElement("button"),date=new Date(state.start+"T00:00:00");date.setDate(date.getDate()+i-1);const k=date.toISOString().slice(0,10);b.className="day"+(((state.checks[k]||[]).length>0)?" done":"")+(i===dayIndex()?" today":"");b.textContent=i;b.title="Dag "+i;b.disabled=date>new Date();b.addEventListener("click",()=>{alert("Dag "+i+(b.classList.contains("done")?" is al gestart.":" staat klaar. Vink je gewoontes af op die dag."))});days.appendChild(b)}
+}
+render();
+</script>
+</body>
+</html>
